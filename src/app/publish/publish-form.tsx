@@ -1,7 +1,7 @@
 'use client';
 
-import { useFormState, useFormStatus } from 'react-dom';
-import { useEffect, useState } from 'react';
+import { useActionState, useEffect, useState } from 'react';
+import { useFormStatus } from 'react-dom';
 import { useRouter } from 'next/navigation';
 
 import { handlePublish, type FormState } from './actions';
@@ -29,7 +29,7 @@ function SubmitButton() {
 }
 
 export function PublishForm() {
-  const [state, formAction] = useFormState(handlePublish, initialState);
+  const [state, formAction] = useActionState(handlePublish, initialState);
   const { toast } = useToast();
   const router = useRouter();
   const [showPlagiarismDialog, setShowPlagiarismDialog] = useState(false);
