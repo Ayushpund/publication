@@ -32,13 +32,13 @@ function generateCitation(paper: PaperInfo, style: 'APA' | 'MLA' | 'Chicago') {
       const apaAuthors = authorsArray.length > 1 
         ? `${authorsArray.slice(0, -1).join(', ')} & ${authorsArray.slice(-1)}`
         : authorsArray[0];
-      return `${apaAuthors}. (${year}). ${title}. ijsrt.`;
+      return `${apaAuthors}. (${year}). ${title}. IJSRT.`;
     case 'MLA':
       const mlaAuthors = authorsArray.join(', ');
-      return `${mlaAuthors}. "${title}." ijsrt, ${year}.`;
+      return `${mlaAuthors}. "${title}." IJSRT, ${year}.`;
     case 'Chicago':
       const chicagoAuthors = authorsArray.join(', ');
-      return `${chicagoAuthors}. ${year}. "${title}." ijsrt.`;
+      return `${chicagoAuthors}. ${year}. "${title}." IJSRT.`;
     default:
       return '';
   }

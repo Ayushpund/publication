@@ -12,7 +12,7 @@ export default function Home() {
               Publish Your Research with Confidence
             </h1>
             <p className="text-lg text-muted-foreground">
-              ijsrt offers a streamlined, transparent, and instant
+              IJSRT offers a streamlined, transparent, and instant
               publishing process. Upload your paper, get an optional AI-powered
               plagiarism check, and receive your publication certificate in moments.
             </p>

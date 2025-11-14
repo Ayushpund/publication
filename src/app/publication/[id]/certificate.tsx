@@ -67,6 +67,10 @@ export function Certificate({ paper }: { paper: PaperInfo }) {
       <CertificateControls onDownload={handlePrint} />
       <div className="printable-area bg-card border-8 border-primary p-8 shadow-2xl aspect-[1.414/1] flex flex-col items-center justify-center text-center relative">
         <div className="absolute inset-0 border-4 border-accent m-2 rounded-lg"></div>
+        <div className="absolute top-8 right-8 text-right z-10">
+          <p className="font-semibold">Publication ID:</p>
+          <p className="font-mono text-sm">{paper.id}</p>
+        </div>
         <div className="relative z-10 w-full max-w-3xl mx-auto space-y-6">
           <h1 className="font-headline text-5xl font-bold text-primary">Certificate of Publication</h1>
           <p className="text-xl">This is to certify that the research paper titled</p>
@@ -74,10 +78,10 @@ export function Certificate({ paper }: { paper: PaperInfo }) {
           <p className="text-xl">Authored by</p>
           <h3 className="text-2xl font-medium text-primary">{paper.author}</h3>
           <p className="text-xl">
-            has been successfully published in <span className="font-semibold">ijsrt</span> on
+            has been successfully published in <span className="font-semibold">IJSRT</span> on
           </p>
           <p className="text-2xl font-medium">{new Date(paper.publicationDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-          <div className="flex items-center justify-between pt-8 w-full">
+          <div className="flex items-end justify-between pt-8 w-full">
             <div className="text-left w-1/3">
               {qrCodeUrl && (
                 <>
@@ -96,8 +100,6 @@ export function Certificate({ paper }: { paper: PaperInfo }) {
             <div className="text-right w-1/3">
               <p className="font-semibold">Date of Issue:</p>
               <p>{new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
-              <p className="font-semibold mt-2">Publication ID:</p>
-              <p className="font-mono text-sm">{paper.id}</p>
             </div>
           </div>
         </div>
