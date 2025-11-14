@@ -9,6 +9,7 @@ type PaperInfo = {
   title: string;
   authors: string[];
   publicationDate: string;
+  author: string; // Individual author for this certificate
 };
 
 function CertificateControls({ onDownload }: { onDownload: () => void }) {
@@ -71,7 +72,7 @@ export function Certificate({ paper }: { paper: PaperInfo }) {
           <p className="text-xl">This is to certify that the research paper titled</p>
           <h2 className="text-3xl font-semibold text-accent-foreground italic">"{paper.title}"</h2>
           <p className="text-xl">Authored by</p>
-          <h3 className="text-2xl font-medium text-primary">{paper.authors.join(', ')}</h3>
+          <h3 className="text-2xl font-medium text-primary">{paper.author}</h3>
           <p className="text-xl">
             has been successfully published in <span className="font-semibold">ijsrt</span> on
           </p>
