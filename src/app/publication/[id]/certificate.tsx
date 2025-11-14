@@ -1,3 +1,4 @@
+
 'use client';
 import { Button } from '@/components/ui/button';
 import { Download } from 'lucide-react';
@@ -31,10 +32,17 @@ export function Certificate({ paper }: { paper: PaperInfo }) {
       const baseUrl = window.location.origin + window.location.pathname;
       const params = new URLSearchParams(window.location.search);
       params.set('author', paper.author);
-      const url = `${baseUrl}?${params.toString()}`;
-      setQrCodeUrl(`https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(url)}`);
+      // Remove other params to make a clean URL for the single certificate view
+      for (const key of Array.from(params.keys())) {
+        if (key !== 'author') {
+            params.delete(key);
+        }
+      }
+      
+      const certificateUrl = `${window.location.origin}/publication/${paper.id}?${params.toString()}`;
+      setQrCodeUrl(`https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(certificateUrl)}`);
     }
-  }, [paper.author]);
+  }, [paper.id, paper.author]);
 
   const handlePrint = () => {
     window.print();
@@ -110,3 +118,4 @@ export function Certificate({ paper }: { paper: PaperInfo }) {
     </div>
   );
 }
+
