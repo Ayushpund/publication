@@ -11,20 +11,23 @@ type PublicationPageProps = {
 export default function PublicationPage({ params, searchParams }: PublicationPageProps) {
   const { id } = params;
   const title = typeof searchParams.title === 'string' ? searchParams.title : 'Untitled Paper';
-  const authors = typeof searchParams.authors === 'string' ? searchParams.authors.split(',').filter(a => a.trim() !== '') : ['Unknown Author'];
+  const allAuthors = typeof searchParams.authors === 'string' ? searchParams.authors.split(',').filter(a => a.trim() !== '') : ['Unknown Author'];
   const publicationDate = typeof searchParams.date === 'string' ? searchParams.date : new Date().toISOString().split('T')[0];
+  const singleAuthor = typeof searchParams.author === 'string' ? searchParams.author : undefined;
 
   if (!id) {
     notFound();
   }
 
-  const paper = { id, title, authors, publicationDate };
+  const paper = { id, title, authors: allAuthors, publicationDate };
+  
+  const authorsToDisplay = singleAuthor && allAuthors.includes(singleAuthor) ? [singleAuthor] : allAuthors;
 
   return (
     <div className="container py-12">
       <div className="grid gap-8 lg:grid-cols-3">
         <div className="lg:col-span-2 space-y-8">
-          {authors.map((author, index) => (
+          {authorsToDisplay.map((author, index) => (
             <Certificate key={index} paper={{ ...paper, author }} />
           ))}
         </div>

@@ -28,10 +28,13 @@ export function Certificate({ paper }: { paper: PaperInfo }) {
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
-      const url = window.location.href;
+      const baseUrl = window.location.origin + window.location.pathname;
+      const params = new URLSearchParams(window.location.search);
+      params.set('author', paper.author);
+      const url = `${baseUrl}?${params.toString()}`;
       setQrCodeUrl(`https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(url)}`);
     }
-  }, []);
+  }, [paper.author]);
 
   const handlePrint = () => {
     window.print();
