@@ -1,3 +1,10 @@
 {
-  "placeholderImages": []
+  "placeholderImages": [
+    {
+      "id": "certificate-seal",
+      "description": "A golden seal for a certificate",
+      "imageUrl": "https://images.unsplash.com/photo-1551986782-74b48e9c3175?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxnb2xkJTIwc2VhbHxlbnwwfHx8fDE3NjMwMTc5NTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "imageHint": "gold seal"
+    }
+  ]
 }
