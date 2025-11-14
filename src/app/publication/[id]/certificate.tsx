@@ -2,7 +2,6 @@
 import { Button } from '@/components/ui/button';
 import { Download } from 'lucide-react';
 import Image from 'next/image';
-import { PlaceHolderImages } from '@/lib/placeholder-images';
 import { useEffect, useState } from 'react';
 
 type PaperInfo = {
@@ -11,8 +10,6 @@ type PaperInfo = {
   authors: string[];
   publicationDate: string;
 };
-
-const sealImage = PlaceHolderImages.find(img => img.id === 'certificate-seal');
 
 function CertificateControls({ onDownload }: { onDownload: () => void }) {
   return (
@@ -94,17 +91,7 @@ export function Certificate({ paper }: { paper: PaperInfo }) {
                 </>
               )}
             </div>
-            <div className="relative h-28 w-28 w-1/3">
-              {sealImage && (
-                <Image
-                  src={sealImage.imageUrl}
-                  alt={sealImage.description}
-                  data-ai-hint={sealImage.imageHint}
-                  width={112}
-                  height={112}
-                />
-              )}
-            </div>
+            <div className="w-1/3" />
             <div className="text-right w-1/3">
               <p className="font-semibold">Date of Issue:</p>
               <p>{new Date().toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
