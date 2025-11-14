@@ -2,8 +2,8 @@
   "placeholderImages": [
     {
       "id": "certificate-seal",
-      "description": "A golden seal for a certificate",
-      "imageUrl": "https://images.unsplash.com/photo-1551986782-74b48e9c3175?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHw5fHxnb2xkJTIwc2VhbHxlbnwwfHx8fDE3NjMwMTc5NTF8MA&ixlib=rb-4.1.0&q=80&w=1080",
+      "description": "An official-looking golden seal for a certificate of publication",
+      "imageUrl": "https://images.unsplash.com/photo-1599305445671-ac291c6aeaaa?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3NDE5ODJ8MHwxfHNlYXJjaHwxfHxnb2xkZW4lMjBzZWFsJTIwY2VydGlmaWNhdGV8ZW58MHx8fHwxNzYzMDE5MjU3fDA&ixlib=rb-4.0.3&q=80&w=1080",
       "imageHint": "gold seal"
     }
   ]
