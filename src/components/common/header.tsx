@@ -9,7 +9,7 @@ export function Header() {
         <Link href="/" className="mr-6 flex items-center space-x-2">
           <BrainCircuit className="h-6 w-6 text-primary" />
           <span className="font-bold sm:inline-block">
-            ScholarSphere
+            ijsrt
           </span>
         </Link>
         <nav className="hidden items-center gap-4 text-sm lg:flex lg:gap-6">

@@ -80,10 +80,15 @@ export function PublishForm() {
           <Input id="title" name="title" placeholder="e.g., The Future of Artificial Intelligence" required />
           {state.errors?.title && <p className="text-sm text-destructive">{state.errors.title[0]}</p>}
         </div>
-        <div className="space-y-2">
-          <Label htmlFor="authors">Author(s)</Label>
-          <Input id="authors" name="authors" placeholder="e.g., Dr. Jane Doe, Dr. John Smith" required />
-          {state.errors?.authors && <p className="text-sm text-destructive">{state.errors.authors[0]}</p>}
+        <div className="space-y-4">
+            <Label>Author(s)</Label>
+            <Input name="author1" placeholder="Author 1 (required)" required />
+            <Input name="author2" placeholder="Author 2 (optional)" />
+            <Input name="author3" placeholder="Author 3 (optional)" />
+            <Input name="author4" placeholder="Author 4 (optional)" />
+            {state.errors?.authors && state.errors.authors.map((error, i) => (
+              <p key={i} className="text-sm text-destructive">{error}</p>
+            ))}
         </div>
         <div className="space-y-2">
           <Label htmlFor="abstract">Abstract</Label>

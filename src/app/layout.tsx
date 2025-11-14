@@ -4,7 +4,7 @@ import { Header } from '@/components/common/header';
 import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
-  title: 'ScholarSphere',
+  title: 'ijsrt',
   description: 'Publish Your Research with Confidence.',
 };
 

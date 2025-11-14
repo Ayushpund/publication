@@ -27,12 +27,10 @@ function CertificateControls({ onDownload }: { onDownload: () => void }) {
 
 export function Certificate({ paper }: { paper: PaperInfo }) {
   const [qrCodeUrl, setQrCodeUrl] = useState('');
-  const [publicationUrl, setPublicationUrl] = useState('');
 
   useEffect(() => {
     if (typeof window !== 'undefined') {
       const url = window.location.href;
-      setPublicationUrl(url);
       setQrCodeUrl(`https://api.qrserver.com/v1/create-qr-code/?size=100x100&data=${encodeURIComponent(url)}`);
     }
   }, []);
@@ -78,7 +76,7 @@ export function Certificate({ paper }: { paper: PaperInfo }) {
           <p className="text-xl">Authored by</p>
           <h3 className="text-2xl font-medium text-primary">{paper.authors.join(', ')}</h3>
           <p className="text-xl">
-            has been successfully published in <span className="font-semibold">ScholarSphere</span> on
+            has been successfully published in <span className="font-semibold">ijsrt</span> on
           </p>
           <p className="text-2xl font-medium">{new Date(paper.publicationDate).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' })}</p>
           <div className="flex items-center justify-between pt-8 w-full">

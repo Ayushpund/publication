@@ -5,7 +5,7 @@ import { z } from "zod";
 
 const publishSchema = z.object({
   title: z.string().min(10, 'Title must be at least 10 characters long.'),
-  authors: z.string().min(3, 'Author name is required.'),
+  authors: z.array(z.string().min(3, 'Author name must be at least 3 characters.')).min(1, 'At least one author is required.'),
   abstract: z.string().min(50, 'Abstract must be at least 50 characters long.'),
   plagiarismCheck: z.boolean().default(false),
 });
@@ -35,9 +35,17 @@ export async function handlePublish(prevState: FormState, formData: FormData): P
     };
   }
 
+  const authors = [
+    formData.get('author1'),
+    formData.get('author2'),
+    formData.get('author3'),
+    formData.get('author4'),
+  ].filter((author): author is string => !!author);
+
+
   const validatedFields = publishSchema.safeParse({
     title: formData.get('title'),
-    authors: formData.get('authors'),
+    authors: authors,
     abstract: formData.get('abstract'),
     plagiarismCheck: formData.get('plagiarismCheck') === 'on',
   });
@@ -76,7 +84,7 @@ export async function handlePublish(prevState: FormState, formData: FormData): P
     isSuccess: true,
     publicationId: publicationId,
     title: validatedFields.data.title,
-    authors: validatedFields.data.authors,
+    authors: validatedFields.data.authors.join(','),
     plagiarismResult: plagiarismResult,
   };
 }
